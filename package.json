@@ -1,0 +1,27 @@
+{
+  "name": "mini-message-board",
+  "version": "1.0.0",
+  "description": "Mini message board",
+  "keywords": [
+    "nodejs"
+  ],
+  "homepage": "https://github.com/grubd14/mini-message-board#readme",
+  "bugs": {
+    "url": "https://github.com/grubd14/mini-message-board/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grubd14/mini-message-board.git"
+  },
+  "license": "ISC",
+  "author": "grubd14",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  }
+}
