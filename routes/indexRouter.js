@@ -1,4 +1,5 @@
 import { Router } from "express";
+import newMessageRouter from "./messageRouter.js";
 
 const indexRouter = Router();
 
@@ -14,6 +15,11 @@ export const messages = [
     added: new Date(),
   },
 ];
+
+indexRouter.get("/", (request, response) => {
+  // Changed res to response
+  response.render("index", { title: "Mini Messageboard", messages: messages });
+});
 
 
 export default indexRouter;

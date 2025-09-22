@@ -1,7 +1,7 @@
 import express from "express";
 const app = express();
 import indexRouter from "./routes/indexRouter.js";
-import { messages } from "./routes/indexRouter.js"; // Import messages
+import newMessageRouter from "./routes/messageRouter.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
@@ -9,7 +9,10 @@ import { dirname } from "node:path";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+//middleware to parse the date from "form" view
+app.use(express.urlencoded({extended: true}))
 app.use("/", indexRouter);
+app.use("/new", newMessageRouter);
 
 app.set("views", path.join(__dirname, "views")); // Corrected path.join
 app.set("view engine", "ejs");
@@ -19,7 +22,4 @@ app.listen(PORT, () => {
   console.log(`"express app- listening on port ${PORT}"`);
 });
 
-app.get("/", (request, response) => {
-  // Changed res to response
-  response.render("index", { title: "Mini Messageboard", messages: messages });
-});
+
