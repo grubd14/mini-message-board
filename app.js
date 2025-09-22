@@ -13,6 +13,7 @@ const __dirname = dirname(__filename);
 app.use(express.urlencoded({extended: true}))
 app.use("/", indexRouter);
 app.use("/new", newMessageRouter);
+app.use("/message", indexRouter)
 
 app.set("views", path.join(__dirname, "views")); // Corrected path.join
 app.set("view engine", "ejs");

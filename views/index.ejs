@@ -1,11 +1,12 @@
+<!--include is being used to add another ejs(message.ejs)-->
 <html>
     <head>
-        <<title>Homepage</title>
+        <title>Homepage</title>
     </head>
     <body>
     <ul>
-<% messages.forEach((message) => { %>
-    <%- include('message', {message: message}); %>
+<% messages.forEach((message, index) => { %>
+    <%- include('message', {index: index, message: message}); %>
 <% }); %>
     </ul>
     </body>

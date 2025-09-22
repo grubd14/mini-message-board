@@ -2,4 +2,7 @@
   <strong><%= message.text %></strong>: 
   <%= message.user %>
   <small><%= message.added %></small>
+  <form action="/message/<%= index %>", method="GET" style="display: inline">
+    <button type="submit">View</button>
+  </form>
 </li>
