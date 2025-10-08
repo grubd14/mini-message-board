@@ -15,8 +15,6 @@ CREATE TABLE IF NOT EXISTS messages (
     added TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
 );
 
-ALTER SEQUENCE messages_id_seq RESTART WITH 0;
-
 INSERT INTO messages (text, username) VALUES
   ('Hello world!', 'alice'),
   ('How are you?', 'bob'),
