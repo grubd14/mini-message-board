@@ -1,16 +1,12 @@
+import {newMessage} from "../controllers/messageController.js";
 import { Router } from "express";
-import { messages } from "./indexRouter.js";
+
 const newMessageRouter = Router();
 
 newMessageRouter.get("/", (request,response) => {
   response.render("form")
 })
 
-newMessageRouter.post("/", (request, response) => {
-  const messageText = request.body.message;
-  const messageUser = request.body.author;
-  messages.push({text: messageText, user: messageUser, added: new Date()})
-  response.redirect("/")
-})
+newMessageRouter.post("/", newMessage) 
 
-export default newMessageRouter;
+export  {newMessageRouter};
