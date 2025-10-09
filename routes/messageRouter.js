@@ -1,4 +1,4 @@
-import {newMessage} from "../controllers/messageController.js";
+import {newMessage, validatingInput} from "../controllers/messageController.js";
 import { Router } from "express";
 
 const newMessageRouter = Router();
@@ -7,6 +7,6 @@ newMessageRouter.get("/", (request,response) => {
   response.render("form")
 })
 
-newMessageRouter.post("/", newMessage) 
+newMessageRouter.post("/", validatingInput, newMessage) 
 
 export  {newMessageRouter};
